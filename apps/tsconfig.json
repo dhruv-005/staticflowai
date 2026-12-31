@@ -1,0 +1,31 @@
+/** @type {import('tsconfig').TsConfig} */
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "WebWorker"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "noImplicitAny": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "baseUrl": ".",
+    "paths": {
+      "~/*": ["./*"],
+      "apps/*/*": ["./apps/*/*"],
+      "packages/*": ["./packages/*"],
+    },
+  },
+  "include": [
+    "next-env.d",
+    "**/*.ts",
+    "**/*.tsx",
+    "**/*.js",
+    "**/*.jsx",
+    ".next/types/**/*.d.ts",
+  ],
+  "exclude": ["node_modules"],
+}

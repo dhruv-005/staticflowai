@@ -1,0 +1,28 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  darkMode: ["class"],
+  content: [
+    "./src/pages/**/*.{js,ts,jsx,tsx}",
+    "./src/components/**/*.{js,ts,jsx,tsx}",
+    "./src/app/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        background: "#090A0B",
+        foreground: "#F5F5F5",
+        muted: "#71717A",
+        accent: "#E53935",
+        "accent-dark": "#B91C1C",
+        card: "#181818",
+        border: "#222222",
+      },
+      fontFamily: {
+        display: ["'Space Grotesk'", "Inter", "system-ui", "sans-serif"],
+        body: ["'Inter'", "system-ui", "sans-serif"],
+        mono: ["'IBM Plex Mono'", "monospace"],
+      },
+    },
+  },
+  plugins: [require("tailwindcss-animate")],
+}

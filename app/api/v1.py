@@ -1,0 +1,1 @@
+v1_router = __import__("app.api.v1").v1_router
