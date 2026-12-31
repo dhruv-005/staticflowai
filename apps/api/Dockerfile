@@ -1,3 +1,4 @@
+
 FROM python:3.11-slim AS base
 
 WORKDIR /app
@@ -8,16 +9,17 @@ RUN pip install --no-cache-dir poetry
 
 COPY pyproject.toml poetry.lock* ./
 
-RUN poetry install --no-interaction --no-ansi --with dev
+RUN poetry install --no-interaction --no-ansi --only main --no-root
 
 FROM base AS runtime
 
 WORKDIR /app
 
 COPY --from=builder /app/.venv /app/.venv
+
 ENV PATH="/app/.venv/bin:$PATH"
 
-COPY apps/api/app ./apps/api/app
+COPY apps/api/app ./app
 
 EXPOSE 8000
 
