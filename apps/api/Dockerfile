@@ -7,6 +7,8 @@ FROM base AS builder
 
 RUN pip install --no-cache-dir poetry
 
+ENV POETRY_VIRTUALENVS_IN_PROJECT=true
+
 COPY pyproject.toml poetry.lock* ./
 
 RUN poetry install --no-interaction --no-ansi --only main --no-root
